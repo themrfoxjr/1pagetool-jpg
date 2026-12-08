@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1page / JPG — batch image &amp; PDF to JPEG converter</title>
+  <meta name="description" content="Drop images or PDFs, get a zip of quality-80 JPEGs. Everything runs in your browser — no uploads.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="./" aria-label="1page JPG converter, home">1page<span class="wordmark-slash">/</span>jpg</a>
+    <dl class="spec" aria-label="Conversion settings">
+      <div><dt>Output</dt><dd>JPEG</dd></div>
+      <div><dt>Quality</dt><dd>80</dd></div>
+      <div><dt>PDF cap</dt><dd>2500 px</dd></div>
+    </dl>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Turn files into JPGs.</h1>
+      <p class="lede">Drop in photos, screenshots or PDFs. You get one zip at the end — every file converted to quality-80 JPEG, named like the original.</p>
+      <p class="aside">Images keep their own dimensions. PDF pages are fitted so the long edge is 2500&nbsp;px.</p>
+    </section>
+
+    <label class="tray" id="tray" tabindex="-1">
+      <input type="file" id="fileInput" class="file-input" multiple
+             accept=".png,.jpg,.jpeg,.webp,.gif,.bmp,.svg,.avif,.tif,.tiff,.pdf,image/*,application/pdf">
+      <span class="crop crop-tl" aria-hidden="true"></span>
+      <span class="crop crop-tr" aria-hidden="true"></span>
+      <span class="crop crop-bl" aria-hidden="true"></span>
+      <span class="crop crop-br" aria-hidden="true"></span>
+
+      <span class="tray-icon" aria-hidden="true">
+        <svg width="58" height="48" viewBox="0 0 58 48" fill="none">
+          <rect x="19.5" y="10.5" width="33" height="27" stroke="currentColor"/>
+          <rect x="12.5" y="5.5" width="33" height="27" stroke="currentColor"/>
+          <path d="M12.5 27.5l9-9 6 6 7-6 11 10" stroke="currentColor"/>
+          <circle cx="37.5" cy="14.5" r="2.5" fill="#C8371C" stroke="none"/>
+        </svg>
+      </span>
+      <span class="tray-title">Drop files here</span>
+      <span class="tray-sub">PNG, JPG, WebP, GIF, BMP, SVG, AVIF or PDF. Add them all at once or one at a time.</span>
+      <span class="btn btn-ink tray-btn">Choose files</span>
+    </label>
+
+    <section class="queue" id="queueSection" hidden>
+      <div class="section-head">
+        <h2>Files <span class="count" id="fileCount"></span></h2>
+        <button class="link" id="clearAll" type="button">Remove all</button>
+      </div>
+      <ul class="rows" id="fileList" aria-live="polite"></ul>
+      <div class="actions queue-actions">
+        <p class="hint" id="queueHint"></p>
+        <button class="btn btn-accent" id="convertBtn" type="button">Convert to JPG</button>
+      </div>
+    </section>
+
+    <div class="progress" id="progress" hidden>
+      <div class="progress-head">
+        <span id="progressLabel">Converting…</span>
+        <span class="progress-pct" id="progressPct">0%</span>
+      </div>
+      <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Conversion progress"><div class="fill" id="progressFill"></div></div>
+    </div>
+
+    <p class="notice" id="notice" role="status" hidden></p>
+
+    <section class="results" id="resultsSection" hidden>
+      <div class="section-head">
+        <h2>Ready to download</h2>
+        <span class="count" id="resultsCount"></span>
+      </div>
+      <div class="actions actions-end actions-download">
+        <div class="download-block">
+          <button class="btn btn-accent btn-lg" id="downloadBtn" type="button">Download .zip</button>
+          <p class="hint" id="zipHint"></p>
+        </div>
+        <button class="btn btn-ghost" id="newBatchBtn" type="button">Start a new batch</button>
+      </div>
+      <ul class="rows rows-results" id="resultList" aria-live="polite"></ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Files are converted on your device and never uploaded. Only the fonts and PDF engine are fetched from a CDN.</p>
+    <p class="footer-credit">1page tool</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
