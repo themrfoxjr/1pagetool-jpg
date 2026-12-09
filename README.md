@@ -3,7 +3,9 @@
 A static, browser-only batch converter: drop in images and PDFs, get back a zip of
 quality-80 JPEGs. No server, no uploads, no build step.
 
-Live at <https://themrfoxjr.github.io/1pagetool-jpg/>.
+Live at <https://jpg.1pagetool.com/> — GitHub Pages served through Cloudflare
+(proxied, SSL mode Full). The `themrfoxjr.github.io/1pagetool-jpg/` URL redirects
+to the custom domain.
 
 ## What it does
 
